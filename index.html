@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Лабораторна 7: jQuery, UI та Плагіни</title>
+    
+    <link rel="stylesheet" href="https://code.jquery.com/ui/1.13.2/themes/base/jquery-ui.css">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.carousel.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.theme.default.min.css">
+    
+    <style>
+        .owl-carousel > div {
+            padding: 10px;
+            background: #f5f5f5;
+            border: 1px solid #ddd;
+            text-align: center;
+        }
+
+        .owl-carousel img {
+            width: 100%;
+            height: auto;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Лабораторна робота №7: jQuery та Плагіни</h1>
+
+    <h2>1. Вкладки (Tabs)</h2>
+    <div id="tabs">
+      <ul>
+        <li><a href="#tabs-1">Інформація</a></li>
+        <li><a href="#tabs-2">Контакти</a></li>
+      </ul>
+      <div id="tabs-1">
+        <p>Наш ресторан "Rafael" пропонує смачну кухню, затишний інтер’єр та приємну атмосферу для всієї родини.</p>
+      </div>
+      <div id="tabs-2">
+        <p>Телефон: 044-xxx-xx-xx<br>
+           Адреса: м. Київ, вул. Пишна, 12<br>
+           Email: info@rafael.com.ua</p>
+      </div>
+    </div>
+    
+    <h2>2. Календар (Datepicker)</h2>
+    <p>Оберіть дату для бронювання столика: <input type="text" id="datepicker"></p>
+    
+    <h2>3. Слайдер (Owl Carousel)</h2>
+    <div class="owl-carousel owl-theme">
+        <div><img src="Images/menu.png" alt="Меню ресторану"></div>
+        <div><img src="Images/restoran.png" alt="Інтер’єр ресторану"></div>
+        <div><img src="Images/rafnight.png" alt="Нічний вигляд ресторану"></div>
+        <div><img src="Images/rafael.png" alt="Бар ресторану"></div>
+    </div>
+
+    <script src="js/jquery.js"></script>
+    <script src="https://code.jquery.com/ui/1.13.2/jquery-ui.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/owl.carousel.min.js"></script>
+    
+    <script>
+        $(function() {
+            // Ініціалізація вкладок
+            $("#tabs").tabs(); 
+            
+            // Ініціалізація календаря
+            $("#datepicker").datepicker({
+                dateFormat: "dd.mm.yy"
+            });
+            
+            // Ініціалізація Owl Carousel
+            $('.owl-carousel').owlCarousel({
+                loop: true,
+                margin: 20,
+                nav: true,
+                items: 3,
+                autoplay: true,
+                autoplayTimeout: 4000
+            });
+        });
+    </script>
+    
+</body>
+</html>
